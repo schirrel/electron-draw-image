@@ -1,4 +1,5 @@
 const path = require('path');
+const fs = require('fs');
 const {
     app,
     shell,
@@ -7,6 +8,7 @@ const {
     Tray,
     Menu,
     nativeImage,
+    dialog 
 } = require('electron');
 
 //test config ----------------------------
@@ -137,6 +139,30 @@ const myApp = {
 
         app.on('activate', () => {
             if (BrowserWindow.getAllWindows().length === 0) this.createWindow()
+        });
+
+        ipcMain.on("chooseFile", (event, arg) => {
+            const result = dialog.showOpenDialog({
+                properties: ["openFile"],
+                filters: [{ name: "Images", extensions: ["png","jpg","jpeg"] }]
+            });
+            
+            result.then(({canceled, filePaths, bookmarks}) => {
+                const base64 = fs.readFileSync(filePaths[0]).toString('base64');
+                event.reply("chosenFile", base64);
+            });
+        });
+
+        ipcMain.on("getSavePath", (event, arg) => {
+            console.log(arg);
+
+            const result = dialog.showSaveDialog({
+                properties: ["openDirectory"],
+            });
+            result.then(({filePath}) => {
+                const content = Buffer.from(arg.base64, 'base64');
+                fs.writeFileSync(filePath, content);
+            });
         });
     }
 };

@@ -30,7 +30,6 @@ export default class Tool {
     }
 
     modifyFigureProperties() {}
-
     drawHelper() {}
 
     bindEvents() {}

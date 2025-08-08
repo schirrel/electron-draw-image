@@ -23,11 +23,13 @@ export default {
         ],
 
         "tools" : [
+            {"key": "0", "name": "image", "tool": "image"},
             {"key": "1", "name": "selection", "tool": "selection"},
             {"key": "2", "name": "brush", "tool": "brush"},
             {"key": "3", "name": "rectangle", "tool": "rectangle"},
             {"key": "4", "name": "line", "tool": "line"},
-            {"key": "5", "name": "text", "tool": "text"}
+            {"key": "5", "name": "text", "tool": "text"},
+            {"key": "6", "name": "save", "tool": "save"}
         ]
     }
 };
